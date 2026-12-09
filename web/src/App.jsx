@@ -1,20 +1,21 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AuthProvider } from "./context/AuthContext";
 import { ProtectedRoute } from "./components/ProtectedRoute";
-import Login from "./pages/Login";
+import Login from "./components/Login";
+import Dashboard from "./components/Dashboard";
+import Navbar from "./components/Navbar";
 
-// Componenti segnaposto da sostituire man mano che crei le pagine
-const Dashboard = () => {
-  const { user, logout } = useAuth();
-  return (
-    <div style={{ padding: "2rem" }}>
-      <h1>
-        Benvenuto, {user?.nome} ({user?.ruolo})
-      </h1>
-      <button onClick={logout}>Esci</button>
-    </div>
-  );
-};
+// Wrapper temporaneo per mostrare la Navbar anche nelle pagine ancora da sviluppare
+const PageLayout = ({ title }) => (
+  <div>
+    <Navbar />
+    <main
+      style={{ maxWidth: "1000px", margin: "2rem auto", padding: "0 1rem" }}
+    >
+      <h2>{title}</h2>
+    </main>
+  </div>
+);
 
 function App() {
   return (
@@ -24,7 +25,7 @@ function App() {
           {/* Rotta pubblica di Login */}
           <Route path="/login" element={<Login />} />
 
-          {/* Dashboard comune (poi mostrerà menu diversi in base al ruolo) */}
+          {/* Dashboard comune */}
           <Route
             path="/dashboard"
             element={
@@ -39,7 +40,7 @@ function App() {
             path="/miei-corsi"
             element={
               <ProtectedRoute allowedRoles={["Dipendente"]}>
-                <div>Area Corsi Dipendente</div>
+                <PageLayout title="Area Corsi Dipendente" />
               </ProtectedRoute>
             }
           />
@@ -49,7 +50,7 @@ function App() {
             path="/catalogo-corsi"
             element={
               <ProtectedRoute allowedRoles={["Referente Academy"]}>
-                <div>Gestione Catalogo Corsi</div>
+                <PageLayout title="Gestione Catalogo Corsi" />
               </ProtectedRoute>
             }
           />
@@ -57,7 +58,7 @@ function App() {
             path="/assegnazioni"
             element={
               <ProtectedRoute allowedRoles={["Referente Academy"]}>
-                <div>Gestione Assegnazioni</div>
+                <PageLayout title="Gestione Assegnazioni" />
               </ProtectedRoute>
             }
           />
@@ -65,7 +66,7 @@ function App() {
             path="/statistiche"
             element={
               <ProtectedRoute allowedRoles={["Referente Academy"]}>
-                <div>Riepilogo e Statistiche</div>
+                <PageLayout title="Riepilogo e Statistiche" />
               </ProtectedRoute>
             }
           />
