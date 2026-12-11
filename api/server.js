@@ -1,12 +1,12 @@
 import express from "express";
 import cors from "cors";
 import { config } from "./config/env.js";
-import { logChiamate } from "./src/middlewares/logChiamate.js";
+import { logChiamate } from "./middlewares/logChiamate.js";
 import {
   rottaNonTrovata,
   gestioneErrori,
-} from "./src/middlewares/gestioneErrori.js";
-import rotte from "./src/routes/index.js";
+} from "./middlewares/gestioneErrori.js";
+import rotte from "./routes/index.js";
 
 const app = express();
 
